@@ -1,0 +1,3195 @@
+{
+ "schema": "nortai/stock-token-council@0.1",
+ "run_id": "cr_ff45da2fa1a058fc",
+ "checked_at": "2026-12-20T20:14:33.523Z",
+ "symbols": [
+  "COIN",
+  "AAPL",
+  "NVDA",
+  "AMZN",
+  "CRCL",
+  "SPCX",
+  "SPY",
+  "GOOGL",
+  "ANT",
+  "HOOD"
+ ],
+ "decisions": [
+  {
+   "symbol": "COIN",
+   "tone": "caution",
+   "line": "Solana needs care: 0.90% over the stock, low volume ($83k in 24h).",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "0.90% over the stock",
+      "low volume ($83k in 24h)"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "AAPL",
+   "tone": "clear",
+   "line": "Solana checks out.",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "pass",
+     "reasons": []
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "NVDA",
+   "tone": "caution",
+   "line": "Solana needs care: 0.83% under the stock, corporate action in progress.",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "0.83% under the stock",
+      "corporate action in progress"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "AMZN",
+   "tone": "caution",
+   "line": "Solana needs care: low volume ($49k in 24h).",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "low volume ($49k in 24h)"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "CRCL",
+   "tone": "caution",
+   "line": "Solana needs care: 0.75% over the stock.",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "0.75% over the stock"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "SPCX",
+   "tone": "caution",
+   "line": "Solana needs care: price set only by trading, private company, no public stock.",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "price set only by trading",
+      "private company, no public stock"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "SPY",
+   "tone": "clear",
+   "line": "Solana checks out.",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "pass",
+     "reasons": []
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "GOOGL",
+   "tone": "caution",
+   "line": "Solana needs care: 0.74% over the stock.",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "0.74% over the stock"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "ANT",
+   "tone": "caution",
+   "line": "Solana needs care: price set only by trading, thin pools ($63k), low volume ($65k in 24h).",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "price set only by trading",
+      "thin pools ($63k), low volume ($65k in 24h)"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  },
+  {
+   "symbol": "HOOD",
+   "tone": "caution",
+   "line": "Solana needs care: no stock reference, low volume ($25k in 24h).",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "no stock reference",
+      "low volume ($25k in 24h)"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  }
+ ],
+ "findings": [
+  {
+   "agent": "price",
+   "symbol": "COIN",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $96.08, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 96.08,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "COIN",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "0.90% over the stock",
+   "reasoning": [
+    "The xStock trades at $96.08 and one COIN share is $95.23 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.90% above the stock."
+   ],
+   "data": {
+    "token_price_usd": 96.08,
+    "reference_usd": 95.23,
+    "gap_bps": 90,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_COIN"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "COIN",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "low volume ($83k in 24h)",
+   "reasoning": [
+    "On-chain pools hold $709k in total.",
+    "$83k traded in the last 24 hours.",
+    "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+   ],
+   "data": {
+    "total_reserve_usd": 709118.49,
+    "volume_24h_usd": 83227.97
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "COIN",
+   "venue": "both",
+   "tone": "clear",
+   "headline": "market closed, no corporate action pending",
+   "reasoning": [
+    "nortAI's signed COIN proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+    "Robinhood's session clock says closed."
+   ],
+   "data": {
+    "session": "closed",
+    "trading_halt": false,
+    "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+   },
+   "inputs": [
+    "nortai_evidence_COIN"
+   ]
+  },
+  {
+   "agent": "price",
+   "symbol": "AAPL",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $339.88, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 339.88,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "AAPL",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "on peg (0.38%)",
+   "reasoning": [
+    "The xStock trades at $339.88 and one AAPL share is $338.6 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.38% above the stock."
+   ],
+   "data": {
+    "token_price_usd": 339.88,
+    "reference_usd": 338.6,
+    "gap_bps": 38,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_AAPL"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "AAPL",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "$433k in pools, $294k traded in 24h",
+   "reasoning": [
+    "On-chain pools hold $433k in total.",
+    "$294k traded in the last 24 hours.",
+    "That is deep enough for the quoted price to hold for ordinary trade sizes."
+   ],
+   "data": {
+    "total_reserve_usd": 432957.74,
+    "volume_24h_usd": 293562.62
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "AAPL",
+   "venue": "both",
+   "tone": "clear",
+   "headline": "market closed, no corporate action pending",
+   "reasoning": [
+    "nortAI's signed AAPL proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+    "Robinhood's session clock says closed."
+   ],
+   "data": {
+    "session": "closed",
+    "trading_halt": false,
+    "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+   },
+   "inputs": [
+    "nortai_evidence_AAPL"
+   ]
+  },
+  {
+   "agent": "price",
+   "symbol": "NVDA",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $140.59, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 140.59,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "NVDA",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "0.83% under the stock",
+   "reasoning": [
+    "The xStock trades at $140.59 and one NVDA share is $141.77 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.83% below the stock."
+   ],
+   "data": {
+    "token_price_usd": 140.59,
+    "reference_usd": 141.77,
+    "gap_bps": -83,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_NVDA"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "NVDA",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "$4.3M in pools, $2.5M traded in 24h",
+   "reasoning": [
+    "On-chain pools hold $4.3M in total.",
+    "$2.5M traded in the last 24 hours.",
+    "That is deep enough for the quoted price to hold for ordinary trade sizes."
+   ],
+   "data": {
+    "total_reserve_usd": 4299974.13,
+    "volume_24h_usd": 2540237.48
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "NVDA",
+   "venue": "both",
+   "tone": "caution",
+   "headline": "corporate action in progress",
+   "reasoning": [
+    "nortAI's signed NVDA proof reads: \"Corporate action in progress, price fresh, sources agree, market closed.\"",
+    "Robinhood's session clock says closed."
+   ],
+   "data": {
+    "session": "closed",
+    "trading_halt": false,
+    "proof_verdict": "Corporate action in progress, price fresh, sources agree, market closed."
+   },
+   "inputs": [
+    "nortai_evidence_NVDA"
+   ]
+  },
+  {
+   "agent": "price",
+   "symbol": "AMZN",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $265.78, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 265.78,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "AMZN",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "on peg (0.15%)",
+   "reasoning": [
+    "The xStock trades at $265.78 and one AMZN share is $266.19 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.15% below the stock."
+   ],
+   "data": {
+    "token_price_usd": 265.78,
+    "reference_usd": 266.19,
+    "gap_bps": -15,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_AMZN"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "AMZN",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "low volume ($49k in 24h)",
+   "reasoning": [
+    "On-chain pools hold $405k in total.",
+    "$49k traded in the last 24 hours.",
+    "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+   ],
+   "data": {
+    "total_reserve_usd": 404901.92,
+    "volume_24h_usd": 49255.55
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "AMZN",
+   "venue": "both",
+   "tone": "clear",
+   "headline": "market closed, no corporate action pending",
+   "reasoning": [
+    "nortAI's signed AMZN proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+    "Robinhood's session clock says closed."
+   ],
+   "data": {
+    "session": "closed",
+    "trading_halt": false,
+    "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+   },
+   "inputs": [
+    "nortai_evidence_AMZN"
+   ]
+  },
+  {
+   "agent": "price",
+   "symbol": "CRCL",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $46.87, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 46.87,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "CRCL",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "0.75% over the stock",
+   "reasoning": [
+    "The xStock trades at $46.87 and one CRCL share is $46.52 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.75% above the stock."
+   ],
+   "data": {
+    "token_price_usd": 46.87,
+    "reference_usd": 46.52,
+    "gap_bps": 75,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_CRCL"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "CRCL",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "$2.2M in pools, $690k traded in 24h",
+   "reasoning": [
+    "On-chain pools hold $2.2M in total.",
+    "$690k traded in the last 24 hours.",
+    "That is deep enough for the quoted price to hold for ordinary trade sizes."
+   ],
+   "data": {
+    "total_reserve_usd": 2158831.79,
+    "volume_24h_usd": 689925.69
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "CRCL",
+   "venue": "both",
+   "tone": "clear",
+   "headline": "market closed, no corporate action pending",
+   "reasoning": [
+    "nortAI's signed CRCL proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+    "Robinhood's session clock says closed."
+   ],
+   "data": {
+    "session": "closed",
+    "trading_halt": false,
+    "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+   },
+   "inputs": [
+    "nortai_evidence_CRCL"
+   ]
+  },
+  {
+   "agent": "price",
+   "symbol": "SPCX",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $155.9, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 155.9,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "SPCX",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "price set only by trading",
+   "reasoning": [
+    "SpaceX is a private company, so there is no public share price to compare the token with.",
+    "The token's price comes only from people trading it, and can move far from what the company is worth."
+   ],
+   "data": {
+    "asset_class": "private",
+    "token_price_usd": 155.9
+   },
+   "inputs": [
+    "cg_markets_xstocks"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "SPCX",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "$1.6M in pools, $557k traded in 24h",
+   "reasoning": [
+    "On-chain pools hold $1.6M in total.",
+    "$557k traded in the last 24 hours.",
+    "That is deep enough for the quoted price to hold for ordinary trade sizes."
+   ],
+   "data": {
+    "total_reserve_usd": 1560553,
+    "volume_24h_usd": 556673.45
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "SPCX",
+   "venue": "both",
+   "tone": "caution",
+   "headline": "private company, no public stock",
+   "reasoning": [
+    "SpaceX isn't listed on a stock exchange, so there are no market hours, halts or public filings to check.",
+    "Treat this token as a bet on the company's private value, with no public market to keep its price in line."
+   ],
+   "data": {
+    "asset_class": "private"
+   },
+   "inputs": []
+  },
+  {
+   "agent": "price",
+   "symbol": "SPY",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $728.22, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 728.22,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "SPY",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "on peg (0.04%)",
+   "reasoning": [
+    "The xStock trades at $728.22 and one SPY share is $728.48 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.04% below the stock."
+   ],
+   "data": {
+    "token_price_usd": 728.22,
+    "reference_usd": 728.48,
+    "gap_bps": -4,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_SPY"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "SPY",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "$2.7M in pools, $1.3M traded in 24h",
+   "reasoning": [
+    "On-chain pools hold $2.7M in total.",
+    "$1.3M traded in the last 24 hours.",
+    "That is deep enough for the quoted price to hold for ordinary trade sizes."
+   ],
+   "data": {
+    "total_reserve_usd": 2672158.51,
+    "volume_24h_usd": 1282556.08
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "SPY",
+   "venue": "both",
+   "tone": "clear",
+   "headline": "market closed, no corporate action pending",
+   "reasoning": [
+    "nortAI's signed SPY proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+    "Robinhood's session clock says closed."
+   ],
+   "data": {
+    "session": "closed",
+    "trading_halt": false,
+    "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+   },
+   "inputs": [
+    "nortai_evidence_SPY"
+   ]
+  },
+  {
+   "agent": "price",
+   "symbol": "GOOGL",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $286.43, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 286.43,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "GOOGL",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "0.74% over the stock",
+   "reasoning": [
+    "The xStock trades at $286.43 and one GOOGL share is $284.33 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.74% above the stock."
+   ],
+   "data": {
+    "token_price_usd": 286.43,
+    "reference_usd": 284.33,
+    "gap_bps": 74,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_GOOGL"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "GOOGL",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "$1.6M in pools, $1.1M traded in 24h",
+   "reasoning": [
+    "On-chain pools hold $1.6M in total.",
+    "$1.1M traded in the last 24 hours.",
+    "That is deep enough for the quoted price to hold for ordinary trade sizes."
+   ],
+   "data": {
+    "total_reserve_usd": 1609780.87,
+    "volume_24h_usd": 1101177.11
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "GOOGL",
+   "venue": "both",
+   "tone": "clear",
+   "headline": "market closed, corporate action completed recently",
+   "reasoning": [
+    "nortAI's signed GOOGL proof reads: \"Price fresh, sources agree, market closed, corporate action completed recently.\"",
+    "Robinhood's session clock says closed."
+   ],
+   "data": {
+    "session": "closed",
+    "trading_halt": false,
+    "proof_verdict": "Price fresh, sources agree, market closed, corporate action completed recently."
+   },
+   "inputs": [
+    "nortai_evidence_GOOGL"
+   ]
+  },
+  {
+   "agent": "price",
+   "symbol": "ANT",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $151.41, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 151.41,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "ANT",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "price set only by trading",
+   "reasoning": [
+    "Anthropic is a private company, so there is no public share price to compare the token with.",
+    "The token's price comes only from people trading it, and can move far from what the company is worth."
+   ],
+   "data": {
+    "asset_class": "private",
+    "token_price_usd": 151.41
+   },
+   "inputs": [
+    "cg_markets_xstocks"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "ANT",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "thin pools ($63k), low volume ($65k in 24h)",
+   "reasoning": [
+    "On-chain pools hold $63k in total.",
+    "$65k traded in the last 24 hours.",
+    "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+   ],
+   "data": {
+    "total_reserve_usd": 62952.88,
+    "volume_24h_usd": 64966.78
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "ANT",
+   "venue": "both",
+   "tone": "caution",
+   "headline": "private company, no public stock",
+   "reasoning": [
+    "Anthropic isn't listed on a stock exchange, so there are no market hours, halts or public filings to check.",
+    "Treat this token as a bet on the company's private value, with no public market to keep its price in line."
+   ],
+   "data": {
+    "asset_class": "private"
+   },
+   "inputs": []
+  },
+  {
+   "agent": "price",
+   "symbol": "HOOD",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $74.42, last updated 37 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 74.42,
+    "updated_at": "2026-12-20T20:13:57.000Z",
+    "age_sec": 37
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "HOOD",
+   "venue": "solana",
+   "tone": "no_data",
+   "headline": "no stock reference",
+   "reasoning": [
+    "nortAI had no proven HOOD stock price for this check, so the peg can't be measured."
+   ],
+   "data": {},
+   "inputs": [
+    "cg_markets_xstocks"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "HOOD",
+   "venue": "solana",
+   "tone": "caution",
+   "headline": "low volume ($25k in 24h)",
+   "reasoning": [
+    "On-chain pools hold $903k in total.",
+    "$25k traded in the last 24 hours.",
+    "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+   ],
+   "data": {
+    "total_reserve_usd": 903039.04,
+    "volume_24h_usd": 25284.47
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "HOOD",
+   "venue": "both",
+   "tone": "no_data",
+   "headline": "market not checked",
+   "reasoning": [
+    "nortAI could not build a signed HOOD evidence package for this check, so market hours, halts and corporate actions are unknown."
+   ],
+   "data": {},
+   "inputs": []
+  }
+ ],
+ "summary": null,
+ "summary_note": "AI summary off: AI_SUMMARY_API_KEY is not configured.",
+ "entries": [
+  {
+   "seq": 0,
+   "prev_hash": "0x354a73d43132b28e9baaed32d4ef7e528f0e0b4f06a4f11ada366c323574de29",
+   "kind": "run_header",
+   "symbol": null,
+   "agent": null,
+   "payload_hash": "0x5ce7e511d2ffd46079f1235c9660b6fa2f8029287136298e4111faa6984acc97",
+   "payload": {
+    "schema": "nortai/stock-token-council@0.1",
+    "run_id": "cr_ff45da2fa1a058fc",
+    "checked_at": "2026-12-20T20:14:33.523Z",
+    "symbols": [
+     "COIN",
+     "AAPL",
+     "NVDA",
+     "AMZN",
+     "CRCL",
+     "SPCX",
+     "SPY",
+     "GOOGL",
+     "ANT",
+     "HOOD"
+    ],
+    "rules_version": "council-rules@1.0.0",
+    "thresholds": {
+     "priceCautionAgeSec": 900,
+     "priceStaleAgeSec": 7200,
+     "crossChainCautionBps": 100,
+     "crossChainProblemBps": 300,
+     "pegCautionBps": 50,
+     "pegProblemBps": 200,
+     "reserveCautionUsd": 250000,
+     "reserveProblemUsd": 50000,
+     "volumeCautionUsd": 100000,
+     "volumeProblemUsd": 10000
+    },
+    "sources": [
+     {
+      "id": "cg_markets_xstocks",
+      "name": "CoinGecko markets: xStocks (Solana)",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=xstocks-ecosystem&per_page=250&page=1",
+      "observed_at": "2026-12-20T20:14:33.439Z",
+      "raw_hash": "0x9ec058826f606235076cb48c8a29001be1a6dd750b4365c9e6f0771bfb6e5927",
+      "ok": true
+     },
+     {
+      "id": "cg_coin_platforms",
+      "name": "CoinGecko coin list with platforms",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/coins/list?include_platform=true",
+      "observed_at": "2026-12-20T20:14:33.862Z",
+      "raw_hash": "0xceebbd7acb15693ce928f6e44e2b5ddcfecbc89611d2428e76d78fc9289facb2",
+      "ok": true
+     },
+     {
+      "id": "cg_onchain_solana",
+      "name": "CoinGecko on-chain token prices (Solana)",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg,Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8,Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu,XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN,XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL,XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp,Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh,XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W,XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1,XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg?include_24hr_vol=true&include_total_reserve_in_usd=true",
+      "observed_at": "2026-12-20T20:14:34.696Z",
+      "raw_hash": "0x26839662531c19c827ffc16211b6f917415432aa9e41c831956d51588c8ca6b8",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_COIN",
+      "name": "nortAI signed evidence: COIN",
+      "endpoint": "/v1/assets/COIN/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0x25c956e8a0ffabf1917d6124643e548bc2b2bc03483a9f4653174d11036d4c79",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_AAPL",
+      "name": "nortAI signed evidence: AAPL",
+      "endpoint": "/v1/assets/AAPL/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0xe2cb18b11940d29353416b1884d62cc81007af7c9c10b15d759b065eb4c38f2f",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_NVDA",
+      "name": "nortAI signed evidence: NVDA",
+      "endpoint": "/v1/assets/NVDA/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0x82132f885e927c03c9f84953d8d638de5204f7230b7c6337d5d3a7a4eea7e644",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_AMZN",
+      "name": "nortAI signed evidence: AMZN",
+      "endpoint": "/v1/assets/AMZN/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0x98442504e96b44f8c1790355b6e5ec23cfe7ea3c1d6db0c17f3085e14135166f",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_CRCL",
+      "name": "nortAI signed evidence: CRCL",
+      "endpoint": "/v1/assets/CRCL/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0x845bd74802ef5c206b1ee7a1b3d93a66474161d6b7de9c67ffbfef000f23bd4c",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_SPY",
+      "name": "nortAI signed evidence: SPY",
+      "endpoint": "/v1/assets/SPY/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0x7847b1bf1600ccb1eb404de959ce78ab405eb515ad92b94cc39f1cc8824a02fe",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_GOOGL",
+      "name": "nortAI signed evidence: GOOGL",
+      "endpoint": "/v1/assets/GOOGL/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0x1c5d6f98c2a5d70c73b31dd28c1931b7bf1e18d603ca309bd85ed2c09bc1cf64",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_HOOD",
+      "name": "nortAI signed evidence: HOOD",
+      "endpoint": "/v1/assets/HOOD/state",
+      "observed_at": "2026-12-20T20:14:33.523Z",
+      "raw_hash": "0xa2ceee91b474e9b6529a1241ebad9657951faae01429faab86a6ff27b2420d81",
+      "ok": false
+     }
+    ],
+    "prev_run_head": "0x354a73d43132b28e9baaed32d4ef7e528f0e0b4f06a4f11ada366c323574de29"
+   },
+   "entry_hash": "0x42e13fb29b524ecac2c2cd6c7fe35fe71fd6cee5693de88e27530006888908bc"
+  },
+  {
+   "seq": 1,
+   "prev_hash": "0x42e13fb29b524ecac2c2cd6c7fe35fe71fd6cee5693de88e27530006888908bc",
+   "kind": "agent_inputs",
+   "symbol": "COIN",
+   "agent": null,
+   "payload_hash": "0xe49044f3aebcaf2b1f7c14c4e236a36205118c34cdb5edc8bbc15cb83bef77e3",
+   "payload": {
+    "symbol": "COIN",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "coinbase-xstock",
+     "symbol": "coinx",
+     "name": "Coinbase xStock",
+     "price_usd": 96.08,
+     "volume_24h_usd": 2542784,
+     "market_cap_usd": 11422499,
+     "change_24h_pct": -0.14573,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+      "price_usd": 95.90152623071445,
+      "volume_24h_usd": 83227.9677023329,
+      "total_reserve_usd": 709118.4881770388,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "COIN",
+     "evidence_hash": "0x25c956e8a0ffabf1917d6124643e548bc2b2bc03483a9f4653174d11036d4c79",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 95.225,
+     "token_price_usd": 95.225,
+     "multiplier": 1,
+     "session": "closed",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "clear",
+      "line": "Price fresh, sources agree, market closed, no corporate action pending.",
+      "parts": [
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "market closed",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       },
+       {
+        "topic": "corporate_action",
+        "text": "no corporate action pending",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_COIN"
+    }
+   },
+   "entry_hash": "0x05a4c38dc4a2651856ae7b170ef39966fa81506b889fe3894ad55ffecc8e0226"
+  },
+  {
+   "seq": 2,
+   "prev_hash": "0x05a4c38dc4a2651856ae7b170ef39966fa81506b889fe3894ad55ffecc8e0226",
+   "kind": "agent_finding",
+   "symbol": "COIN",
+   "agent": "price",
+   "payload_hash": "0x01aac65bc51bf578411701242710047c64bfca1f7060b33c0272683e1f08eac8",
+   "payload": {
+    "agent": "price",
+    "symbol": "COIN",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $96.08, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 96.08,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x5f92f6b2f27454c868d27f5feedf43f917c4a6f147c079ea00a3d4e416133edd"
+  },
+  {
+   "seq": 3,
+   "prev_hash": "0x5f92f6b2f27454c868d27f5feedf43f917c4a6f147c079ea00a3d4e416133edd",
+   "kind": "agent_finding",
+   "symbol": "COIN",
+   "agent": "peg",
+   "payload_hash": "0xfd366ce94312fa3618e2d498256e5cc00db6931214b01ad060da510c10b239ed",
+   "payload": {
+    "agent": "peg",
+    "symbol": "COIN",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "0.90% over the stock",
+    "reasoning": [
+     "The xStock trades at $96.08 and one COIN share is $95.23 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.90% above the stock."
+    ],
+    "data": {
+     "token_price_usd": 96.08,
+     "reference_usd": 95.23,
+     "gap_bps": 90,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_COIN"
+    ]
+   },
+   "entry_hash": "0x842217a2fd6b9e596101b710dfdb96de489b377c42cfe8af3bcf0f8d403213b5"
+  },
+  {
+   "seq": 4,
+   "prev_hash": "0x842217a2fd6b9e596101b710dfdb96de489b377c42cfe8af3bcf0f8d403213b5",
+   "kind": "agent_finding",
+   "symbol": "COIN",
+   "agent": "liquidity",
+   "payload_hash": "0x699f8265c267aad887bf801ef67cc0438ac1133587b705887b122da6a21fc1cb",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "COIN",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "low volume ($83k in 24h)",
+    "reasoning": [
+     "On-chain pools hold $709k in total.",
+     "$83k traded in the last 24 hours.",
+     "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+    ],
+    "data": {
+     "total_reserve_usd": 709118.49,
+     "volume_24h_usd": 83227.97
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x538d24052468fe71c634931450bde3ee2a4888c6943870717a89a4fd8fe49250"
+  },
+  {
+   "seq": 5,
+   "prev_hash": "0x538d24052468fe71c634931450bde3ee2a4888c6943870717a89a4fd8fe49250",
+   "kind": "agent_finding",
+   "symbol": "COIN",
+   "agent": "market",
+   "payload_hash": "0xfc823ecb3c7c2ca7633c0fbb1292e6ea8db2fc4b834e80a022b725e518421f95",
+   "payload": {
+    "agent": "market",
+    "symbol": "COIN",
+    "venue": "both",
+    "tone": "clear",
+    "headline": "market closed, no corporate action pending",
+    "reasoning": [
+     "nortAI's signed COIN proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+     "Robinhood's session clock says closed."
+    ],
+    "data": {
+     "session": "closed",
+     "trading_halt": false,
+     "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+    },
+    "inputs": [
+     "nortai_evidence_COIN"
+    ]
+   },
+   "entry_hash": "0xa3bcaaa2142bc6603f50bbf4aaeedbb32929abcab69218edeb46f1838ad536fe"
+  },
+  {
+   "seq": 6,
+   "prev_hash": "0xa3bcaaa2142bc6603f50bbf4aaeedbb32929abcab69218edeb46f1838ad536fe",
+   "kind": "super_decision",
+   "symbol": "COIN",
+   "agent": "super",
+   "payload_hash": "0x5e859a494f5f9455dfec0e5cdb7b17d53d63572f1b443714959951e8f3060b44",
+   "payload": {
+    "symbol": "COIN",
+    "tone": "caution",
+    "line": "Solana needs care: 0.90% over the stock, low volume ($83k in 24h).",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "0.90% over the stock",
+       "low volume ($83k in 24h)"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0x7a0c4bccd99c21c3f23746f39bdb5d48c58f2b8ad8105cff6d462e2f86d2fdd3"
+  },
+  {
+   "seq": 7,
+   "prev_hash": "0x7a0c4bccd99c21c3f23746f39bdb5d48c58f2b8ad8105cff6d462e2f86d2fdd3",
+   "kind": "agent_inputs",
+   "symbol": "AAPL",
+   "agent": null,
+   "payload_hash": "0x952916f2de3358f8fd1f48c9c3aca26cf55e48b63e0a998a57aceb48df95706d",
+   "payload": {
+    "symbol": "AAPL",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "apple-xstock",
+     "symbol": "aaplx",
+     "name": "Apple xStock",
+     "price_usd": 339.88,
+     "volume_24h_usd": 2529214,
+     "market_cap_usd": 12813329,
+     "change_24h_pct": -0.27274,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+      "price_usd": 339.9120374463201,
+      "volume_24h_usd": 293562.615850166,
+      "total_reserve_usd": 432957.74258260784,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "AAPL",
+     "evidence_hash": "0xe2cb18b11940d29353416b1884d62cc81007af7c9c10b15d759b065eb4c38f2f",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 338.595,
+     "token_price_usd": 338.964277,
+     "multiplier": 1.001090616965,
+     "session": "closed",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "clear",
+      "line": "Price fresh, sources agree, market closed, no corporate action pending.",
+      "parts": [
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "market closed",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       },
+       {
+        "topic": "corporate_action",
+        "text": "no corporate action pending",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_AAPL"
+    }
+   },
+   "entry_hash": "0x1b0f9f1dc071c0573cde432875e8194a0c103181ceb98f099b2f0167823cc9a8"
+  },
+  {
+   "seq": 8,
+   "prev_hash": "0x1b0f9f1dc071c0573cde432875e8194a0c103181ceb98f099b2f0167823cc9a8",
+   "kind": "agent_finding",
+   "symbol": "AAPL",
+   "agent": "price",
+   "payload_hash": "0xb23bf4c3fdd6ee26afd55c8a0b03116d65393c70bcd99626a6ea991891f764c1",
+   "payload": {
+    "agent": "price",
+    "symbol": "AAPL",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $339.88, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 339.88,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xc238be9c1c2b067c95c6a65cc65dc7311fc63eb210954ef1b9f1326556325a48"
+  },
+  {
+   "seq": 9,
+   "prev_hash": "0xc238be9c1c2b067c95c6a65cc65dc7311fc63eb210954ef1b9f1326556325a48",
+   "kind": "agent_finding",
+   "symbol": "AAPL",
+   "agent": "peg",
+   "payload_hash": "0x097b0e7a8ad5439f0a30f4811bef65458fdbad8f5a35d1218b2c1a61ded6e45d",
+   "payload": {
+    "agent": "peg",
+    "symbol": "AAPL",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "on peg (0.38%)",
+    "reasoning": [
+     "The xStock trades at $339.88 and one AAPL share is $338.6 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.38% above the stock."
+    ],
+    "data": {
+     "token_price_usd": 339.88,
+     "reference_usd": 338.6,
+     "gap_bps": 38,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_AAPL"
+    ]
+   },
+   "entry_hash": "0x92ba8a08e48fe3339a63603e0875cc95881122d733986971a2468235aab2c06a"
+  },
+  {
+   "seq": 10,
+   "prev_hash": "0x92ba8a08e48fe3339a63603e0875cc95881122d733986971a2468235aab2c06a",
+   "kind": "agent_finding",
+   "symbol": "AAPL",
+   "agent": "liquidity",
+   "payload_hash": "0x2376e8440be18a7d6e74f367f112d5f37abfcd8a7b42014228856fb4999cf870",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "AAPL",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "$433k in pools, $294k traded in 24h",
+    "reasoning": [
+     "On-chain pools hold $433k in total.",
+     "$294k traded in the last 24 hours.",
+     "That is deep enough for the quoted price to hold for ordinary trade sizes."
+    ],
+    "data": {
+     "total_reserve_usd": 432957.74,
+     "volume_24h_usd": 293562.62
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x93ef321edbebbf62a41df182bc658fa1cdb549a877dac6dd6ca7b632c4d30761"
+  },
+  {
+   "seq": 11,
+   "prev_hash": "0x93ef321edbebbf62a41df182bc658fa1cdb549a877dac6dd6ca7b632c4d30761",
+   "kind": "agent_finding",
+   "symbol": "AAPL",
+   "agent": "market",
+   "payload_hash": "0x25ad9313e133a22d51b39a686b1bf7622da1c92bf42be8f877e6c4b4c9099764",
+   "payload": {
+    "agent": "market",
+    "symbol": "AAPL",
+    "venue": "both",
+    "tone": "clear",
+    "headline": "market closed, no corporate action pending",
+    "reasoning": [
+     "nortAI's signed AAPL proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+     "Robinhood's session clock says closed."
+    ],
+    "data": {
+     "session": "closed",
+     "trading_halt": false,
+     "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+    },
+    "inputs": [
+     "nortai_evidence_AAPL"
+    ]
+   },
+   "entry_hash": "0x13ae025eef5219c30b87d4b512c2ecce30b2fa4b82241011a1bae8ccba754441"
+  },
+  {
+   "seq": 12,
+   "prev_hash": "0x13ae025eef5219c30b87d4b512c2ecce30b2fa4b82241011a1bae8ccba754441",
+   "kind": "super_decision",
+   "symbol": "AAPL",
+   "agent": "super",
+   "payload_hash": "0xfb2c7cdcb86ef5758b42e31574c0ff7b4467d4cbfed8ee94776c9fe53d7238df",
+   "payload": {
+    "symbol": "AAPL",
+    "tone": "clear",
+    "line": "Solana checks out.",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "pass",
+      "reasons": []
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0xfc6a67c582481c28b636256cabae0b8d8ee94e0ca41bdcce6af817b184da0679"
+  },
+  {
+   "seq": 13,
+   "prev_hash": "0xfc6a67c582481c28b636256cabae0b8d8ee94e0ca41bdcce6af817b184da0679",
+   "kind": "agent_inputs",
+   "symbol": "NVDA",
+   "agent": null,
+   "payload_hash": "0xb113aa1945439a1b452dae41dc9461d9eafc1df20df5e75fda2366f64661d68c",
+   "payload": {
+    "symbol": "NVDA",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "nvidia-xstock",
+     "symbol": "nvdax",
+     "name": "NVIDIA xStock",
+     "price_usd": 140.59,
+     "volume_24h_usd": 2488768,
+     "market_cap_usd": 154772204,
+     "change_24h_pct": -0.00637,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "price_usd": 140.6223838534781,
+      "volume_24h_usd": 2540237.48187711,
+      "total_reserve_usd": 4299974.129236922,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "NVDA",
+     "evidence_hash": "0x82132f885e927c03c9f84953d8d638de5204f7230b7c6337d5d3a7a4eea7e644",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 141.77,
+     "token_price_usd": 142.036801,
+     "multiplier": 1.001881931119,
+     "session": "closed",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "caution",
+      "line": "Corporate action in progress, price fresh, sources agree, market closed.",
+      "parts": [
+       {
+        "topic": "corporate_action",
+        "text": "corporate action in progress",
+        "tone": "caution",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       },
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj",
+         "sig_agreement_chainlink_24_7_1_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "market closed",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_NVDA"
+    }
+   },
+   "entry_hash": "0xe44d111ecf9a96dff823346c5b37840c1a53f0dfbe4f9d4df70cbd3782afc843"
+  },
+  {
+   "seq": 14,
+   "prev_hash": "0xe44d111ecf9a96dff823346c5b37840c1a53f0dfbe4f9d4df70cbd3782afc843",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "price",
+   "payload_hash": "0x71062553cf58a49930b7f8933889ceb8c4decaebc05b128232a5081223f309db",
+   "payload": {
+    "agent": "price",
+    "symbol": "NVDA",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $140.59, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 140.59,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xac5dea74b746f0a437e0eb30b0882cf8b2f76eea9bb46627925935e45a75efab"
+  },
+  {
+   "seq": 15,
+   "prev_hash": "0xac5dea74b746f0a437e0eb30b0882cf8b2f76eea9bb46627925935e45a75efab",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "peg",
+   "payload_hash": "0xf70e632336023cbdfadda1ca33c8027b1f7f086f907ee66a9def4752231f36d7",
+   "payload": {
+    "agent": "peg",
+    "symbol": "NVDA",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "0.83% under the stock",
+    "reasoning": [
+     "The xStock trades at $140.59 and one NVDA share is $141.77 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.83% below the stock."
+    ],
+    "data": {
+     "token_price_usd": 140.59,
+     "reference_usd": 141.77,
+     "gap_bps": -83,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_NVDA"
+    ]
+   },
+   "entry_hash": "0xfe1bf9c6c15c6d63f7408b414a461be9e7f60db6bca70e78efb0f2f95098b6af"
+  },
+  {
+   "seq": 16,
+   "prev_hash": "0xfe1bf9c6c15c6d63f7408b414a461be9e7f60db6bca70e78efb0f2f95098b6af",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "liquidity",
+   "payload_hash": "0x3ddebd8a38ce437e02a826f886166881b0cc3de8760809de113fc503a0d1c155",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "NVDA",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "$4.3M in pools, $2.5M traded in 24h",
+    "reasoning": [
+     "On-chain pools hold $4.3M in total.",
+     "$2.5M traded in the last 24 hours.",
+     "That is deep enough for the quoted price to hold for ordinary trade sizes."
+    ],
+    "data": {
+     "total_reserve_usd": 4299974.13,
+     "volume_24h_usd": 2540237.48
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xaf124abf7a20413306f93b09003c0f6f335b1e1c5d02b4e328fab7093f4d386d"
+  },
+  {
+   "seq": 17,
+   "prev_hash": "0xaf124abf7a20413306f93b09003c0f6f335b1e1c5d02b4e328fab7093f4d386d",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "market",
+   "payload_hash": "0x108b42e4b5e0eae16005fd313ca7aaf54ac70ac11e2323fc5d5dc1e3e2906dcb",
+   "payload": {
+    "agent": "market",
+    "symbol": "NVDA",
+    "venue": "both",
+    "tone": "caution",
+    "headline": "corporate action in progress",
+    "reasoning": [
+     "nortAI's signed NVDA proof reads: \"Corporate action in progress, price fresh, sources agree, market closed.\"",
+     "Robinhood's session clock says closed."
+    ],
+    "data": {
+     "session": "closed",
+     "trading_halt": false,
+     "proof_verdict": "Corporate action in progress, price fresh, sources agree, market closed."
+    },
+    "inputs": [
+     "nortai_evidence_NVDA"
+    ]
+   },
+   "entry_hash": "0x7841caadb181c25ef5a6c24a9cb6f8a895961c814ce1986639a26a89357337ce"
+  },
+  {
+   "seq": 18,
+   "prev_hash": "0x7841caadb181c25ef5a6c24a9cb6f8a895961c814ce1986639a26a89357337ce",
+   "kind": "super_decision",
+   "symbol": "NVDA",
+   "agent": "super",
+   "payload_hash": "0xce353ba0dab9905aff083bf7d9bcc3a387fe8a047ed2cc13ddde543615c00866",
+   "payload": {
+    "symbol": "NVDA",
+    "tone": "caution",
+    "line": "Solana needs care: 0.83% under the stock, corporate action in progress.",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "0.83% under the stock",
+       "corporate action in progress"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0x58c7c195bb120fbdcce8a38a5e86ca4eed75565d239faf279cd09ae7f3971275"
+  },
+  {
+   "seq": 19,
+   "prev_hash": "0x58c7c195bb120fbdcce8a38a5e86ca4eed75565d239faf279cd09ae7f3971275",
+   "kind": "agent_inputs",
+   "symbol": "AMZN",
+   "agent": null,
+   "payload_hash": "0x28a3453f31ee033cb6e9facaa14570195ee8fec981add79fc44a69c443dd6508",
+   "payload": {
+    "symbol": "AMZN",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "amazon-xstock",
+     "symbol": "amznx",
+     "name": "Amazon xStock",
+     "price_usd": 265.78,
+     "volume_24h_usd": 1406393,
+     "market_cap_usd": 10304537,
+     "change_24h_pct": -0.44668,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+      "price_usd": 265.41882929601616,
+      "volume_24h_usd": 49255.5526820177,
+      "total_reserve_usd": 404901.91877478303,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "AMZN",
+     "evidence_hash": "0x98442504e96b44f8c1790355b6e5ec23cfe7ea3c1d6db0c17f3085e14135166f",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 266.19,
+     "token_price_usd": 266.19,
+     "multiplier": 1,
+     "session": "closed",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "clear",
+      "line": "Price fresh, sources agree, market closed, no corporate action pending.",
+      "parts": [
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "market closed",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       },
+       {
+        "topic": "corporate_action",
+        "text": "no corporate action pending",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_AMZN"
+    }
+   },
+   "entry_hash": "0xb5a8c5da9c39a5480b5c628b1ae996d857351b93a022d674525eeedea661b143"
+  },
+  {
+   "seq": 20,
+   "prev_hash": "0xb5a8c5da9c39a5480b5c628b1ae996d857351b93a022d674525eeedea661b143",
+   "kind": "agent_finding",
+   "symbol": "AMZN",
+   "agent": "price",
+   "payload_hash": "0x8a141ae0f4b3e0a6a1eb05780c8f1b98d5e91d3e8bc220f83bcc30e113c20bd6",
+   "payload": {
+    "agent": "price",
+    "symbol": "AMZN",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $265.78, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 265.78,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x6f54ada5601c5c6445644e4ab1f32ee20f55fc9a002978bafb3035d77620a054"
+  },
+  {
+   "seq": 21,
+   "prev_hash": "0x6f54ada5601c5c6445644e4ab1f32ee20f55fc9a002978bafb3035d77620a054",
+   "kind": "agent_finding",
+   "symbol": "AMZN",
+   "agent": "peg",
+   "payload_hash": "0xc43551f00c687f9594ad8c13fafa91d59d29a6dca9c1f32d8f101737d1d58367",
+   "payload": {
+    "agent": "peg",
+    "symbol": "AMZN",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "on peg (0.15%)",
+    "reasoning": [
+     "The xStock trades at $265.78 and one AMZN share is $266.19 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.15% below the stock."
+    ],
+    "data": {
+     "token_price_usd": 265.78,
+     "reference_usd": 266.19,
+     "gap_bps": -15,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_AMZN"
+    ]
+   },
+   "entry_hash": "0xa39cdc37ceaa0deed69631db8fa784318ac7c852c335767e84e3e8689d9dd98f"
+  },
+  {
+   "seq": 22,
+   "prev_hash": "0xa39cdc37ceaa0deed69631db8fa784318ac7c852c335767e84e3e8689d9dd98f",
+   "kind": "agent_finding",
+   "symbol": "AMZN",
+   "agent": "liquidity",
+   "payload_hash": "0x33cd5f86688abd4b07b8fbc50b7c00f7d7c112720c3f20c9528357a8f8e44717",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "AMZN",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "low volume ($49k in 24h)",
+    "reasoning": [
+     "On-chain pools hold $405k in total.",
+     "$49k traded in the last 24 hours.",
+     "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+    ],
+    "data": {
+     "total_reserve_usd": 404901.92,
+     "volume_24h_usd": 49255.55
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x1d2ab43bc9c20db5c84735427bf0427c2b86be04117db4975087ab18ab91f0d9"
+  },
+  {
+   "seq": 23,
+   "prev_hash": "0x1d2ab43bc9c20db5c84735427bf0427c2b86be04117db4975087ab18ab91f0d9",
+   "kind": "agent_finding",
+   "symbol": "AMZN",
+   "agent": "market",
+   "payload_hash": "0xb105ec92ac67204500188e5b677190ce5b64c4d9dc80912bd4eb596d404e2c22",
+   "payload": {
+    "agent": "market",
+    "symbol": "AMZN",
+    "venue": "both",
+    "tone": "clear",
+    "headline": "market closed, no corporate action pending",
+    "reasoning": [
+     "nortAI's signed AMZN proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+     "Robinhood's session clock says closed."
+    ],
+    "data": {
+     "session": "closed",
+     "trading_halt": false,
+     "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+    },
+    "inputs": [
+     "nortai_evidence_AMZN"
+    ]
+   },
+   "entry_hash": "0x63f3a3010e4cfba132c35942414918d3603f8aa0fe05a0f02e5186641f4236fa"
+  },
+  {
+   "seq": 24,
+   "prev_hash": "0x63f3a3010e4cfba132c35942414918d3603f8aa0fe05a0f02e5186641f4236fa",
+   "kind": "super_decision",
+   "symbol": "AMZN",
+   "agent": "super",
+   "payload_hash": "0x3711bdcc17aa1bb8a984e20863ab6c29409d701418f077fc524501f90f4886c1",
+   "payload": {
+    "symbol": "AMZN",
+    "tone": "caution",
+    "line": "Solana needs care: low volume ($49k in 24h).",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "low volume ($49k in 24h)"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0x6c207d35fd0650486ea0e8d22e841d845cf29ce90d68af02471470cbe5746923"
+  },
+  {
+   "seq": 25,
+   "prev_hash": "0x6c207d35fd0650486ea0e8d22e841d845cf29ce90d68af02471470cbe5746923",
+   "kind": "agent_inputs",
+   "symbol": "CRCL",
+   "agent": null,
+   "payload_hash": "0x2c8e1d820150754131a1421a25cb974fa2424f9fed92f31d2172fbf618777ebc",
+   "payload": {
+    "symbol": "CRCL",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "circle-xstock",
+     "symbol": "crclx",
+     "name": "Circle xStock",
+     "price_usd": 46.87,
+     "volume_24h_usd": 1352412,
+     "market_cap_usd": 105154022,
+     "change_24h_pct": 0.4872,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+      "price_usd": 46.79502466786425,
+      "volume_24h_usd": 689925.692075086,
+      "total_reserve_usd": 2158831.785132681,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "CRCL",
+     "evidence_hash": "0x845bd74802ef5c206b1ee7a1b3d93a66474161d6b7de9c67ffbfef000f23bd4c",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 46.52,
+     "token_price_usd": 46.52,
+     "multiplier": 1,
+     "session": "closed",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "clear",
+      "line": "Price fresh, sources agree, market closed, no corporate action pending.",
+      "parts": [
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "market closed",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       },
+       {
+        "topic": "corporate_action",
+        "text": "no corporate action pending",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_CRCL"
+    }
+   },
+   "entry_hash": "0x7c3d09f9b1825c0643f60e4c89a5731f2567a0c464d1a4339519dbd60a8dba64"
+  },
+  {
+   "seq": 26,
+   "prev_hash": "0x7c3d09f9b1825c0643f60e4c89a5731f2567a0c464d1a4339519dbd60a8dba64",
+   "kind": "agent_finding",
+   "symbol": "CRCL",
+   "agent": "price",
+   "payload_hash": "0x81308a1138524de86953c4c24fbee7410bc2d6b18954395cea88daf3faff74de",
+   "payload": {
+    "agent": "price",
+    "symbol": "CRCL",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $46.87, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 46.87,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xa33cb41dac4857f589bcedced942ba9b8acee78876aa2a79886c0b8e039764b1"
+  },
+  {
+   "seq": 27,
+   "prev_hash": "0xa33cb41dac4857f589bcedced942ba9b8acee78876aa2a79886c0b8e039764b1",
+   "kind": "agent_finding",
+   "symbol": "CRCL",
+   "agent": "peg",
+   "payload_hash": "0x066f246dec234862d1ed55ac70c6dc452ba8953b540cda3f14fe3e3a1855c270",
+   "payload": {
+    "agent": "peg",
+    "symbol": "CRCL",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "0.75% over the stock",
+    "reasoning": [
+     "The xStock trades at $46.87 and one CRCL share is $46.52 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.75% above the stock."
+    ],
+    "data": {
+     "token_price_usd": 46.87,
+     "reference_usd": 46.52,
+     "gap_bps": 75,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_CRCL"
+    ]
+   },
+   "entry_hash": "0x7ec38347d313c59b3464ab89f6a57c0ce49d0c654efce18980919ffd71fe3b4f"
+  },
+  {
+   "seq": 28,
+   "prev_hash": "0x7ec38347d313c59b3464ab89f6a57c0ce49d0c654efce18980919ffd71fe3b4f",
+   "kind": "agent_finding",
+   "symbol": "CRCL",
+   "agent": "liquidity",
+   "payload_hash": "0xca86b54c3d9ada71bcb1064afe31e2433ce57d7c5a5cfc132b2a9d4e123bb90c",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "CRCL",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "$2.2M in pools, $690k traded in 24h",
+    "reasoning": [
+     "On-chain pools hold $2.2M in total.",
+     "$690k traded in the last 24 hours.",
+     "That is deep enough for the quoted price to hold for ordinary trade sizes."
+    ],
+    "data": {
+     "total_reserve_usd": 2158831.79,
+     "volume_24h_usd": 689925.69
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x6e1f51eb2f74e3fdd5320f1b47cccd8a51fc82a6078274e0565626bdf8364027"
+  },
+  {
+   "seq": 29,
+   "prev_hash": "0x6e1f51eb2f74e3fdd5320f1b47cccd8a51fc82a6078274e0565626bdf8364027",
+   "kind": "agent_finding",
+   "symbol": "CRCL",
+   "agent": "market",
+   "payload_hash": "0xd08efda5965c0a476d48820309f44a14005efe2bc72441bf3cbadd1552611e2a",
+   "payload": {
+    "agent": "market",
+    "symbol": "CRCL",
+    "venue": "both",
+    "tone": "clear",
+    "headline": "market closed, no corporate action pending",
+    "reasoning": [
+     "nortAI's signed CRCL proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+     "Robinhood's session clock says closed."
+    ],
+    "data": {
+     "session": "closed",
+     "trading_halt": false,
+     "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+    },
+    "inputs": [
+     "nortai_evidence_CRCL"
+    ]
+   },
+   "entry_hash": "0xb7acdc04aa3c13acfad7d811a78aa7d7568dafa085e6d8e5a059e3efcea51513"
+  },
+  {
+   "seq": 30,
+   "prev_hash": "0xb7acdc04aa3c13acfad7d811a78aa7d7568dafa085e6d8e5a059e3efcea51513",
+   "kind": "super_decision",
+   "symbol": "CRCL",
+   "agent": "super",
+   "payload_hash": "0x31a21e7309dbc60e3925c128645f03f1ef22650af5d0ca0fa7ae05a6319e128e",
+   "payload": {
+    "symbol": "CRCL",
+    "tone": "caution",
+    "line": "Solana needs care: 0.75% over the stock.",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "0.75% over the stock"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0xbccf84e34a0aca05230b05922c08869d83bb48a2ae6c786ba9b9eddd456daf76"
+  },
+  {
+   "seq": 31,
+   "prev_hash": "0xbccf84e34a0aca05230b05922c08869d83bb48a2ae6c786ba9b9eddd456daf76",
+   "kind": "agent_inputs",
+   "symbol": "SPCX",
+   "agent": null,
+   "payload_hash": "0x1879b525e50b8bc222b0fcee76efc84ab64c282394cb2fe4efdb01c3b1a7823f",
+   "payload": {
+    "symbol": "SPCX",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "spacex-xstocks",
+     "symbol": "spcxx",
+     "name": "SpaceX xStock",
+     "price_usd": 155.9,
+     "volume_24h_usd": 1304803,
+     "market_cap_usd": 87339826,
+     "change_24h_pct": -0.29353,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+      "price_usd": 156.0993299639271,
+      "volume_24h_usd": 556673.453962667,
+      "total_reserve_usd": 1560552.999284413,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": null
+   },
+   "entry_hash": "0x5b4afda342ca466fdd34f265b7c58c9d6281ed423133e011dad4246f672a79d8"
+  },
+  {
+   "seq": 32,
+   "prev_hash": "0x5b4afda342ca466fdd34f265b7c58c9d6281ed423133e011dad4246f672a79d8",
+   "kind": "agent_finding",
+   "symbol": "SPCX",
+   "agent": "price",
+   "payload_hash": "0xb632957c91302d579f5a6eb14a236df72f8a6d58d15844395ca163fe9a936c4f",
+   "payload": {
+    "agent": "price",
+    "symbol": "SPCX",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $155.9, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 155.9,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xc53f1aeb90fcf5683264df150e3a8a259abcabbf888d319456e595d013eb7539"
+  },
+  {
+   "seq": 33,
+   "prev_hash": "0xc53f1aeb90fcf5683264df150e3a8a259abcabbf888d319456e595d013eb7539",
+   "kind": "agent_finding",
+   "symbol": "SPCX",
+   "agent": "peg",
+   "payload_hash": "0xe8c7b26d312e97b2bab54a717d7c5bb0623e5fa270b6809d20e67923e6bed4fd",
+   "payload": {
+    "agent": "peg",
+    "symbol": "SPCX",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "price set only by trading",
+    "reasoning": [
+     "SpaceX is a private company, so there is no public share price to compare the token with.",
+     "The token's price comes only from people trading it, and can move far from what the company is worth."
+    ],
+    "data": {
+     "asset_class": "private",
+     "token_price_usd": 155.9
+    },
+    "inputs": [
+     "cg_markets_xstocks"
+    ]
+   },
+   "entry_hash": "0xf681dc988b0a34cf57dbe38f900d7dc0c40f79e07220628e4bebefcdbfc2a5ce"
+  },
+  {
+   "seq": 34,
+   "prev_hash": "0xf681dc988b0a34cf57dbe38f900d7dc0c40f79e07220628e4bebefcdbfc2a5ce",
+   "kind": "agent_finding",
+   "symbol": "SPCX",
+   "agent": "liquidity",
+   "payload_hash": "0x102108e3a2dfad03d876f58c4e1b97dc43325831e1afcc75f003f91c2412a742",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "SPCX",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "$1.6M in pools, $557k traded in 24h",
+    "reasoning": [
+     "On-chain pools hold $1.6M in total.",
+     "$557k traded in the last 24 hours.",
+     "That is deep enough for the quoted price to hold for ordinary trade sizes."
+    ],
+    "data": {
+     "total_reserve_usd": 1560553,
+     "volume_24h_usd": 556673.45
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x62cfd5bc5a882e5696cea59a1a8deba16959b9d95a24af54c198cf77570fe350"
+  },
+  {
+   "seq": 35,
+   "prev_hash": "0x62cfd5bc5a882e5696cea59a1a8deba16959b9d95a24af54c198cf77570fe350",
+   "kind": "agent_finding",
+   "symbol": "SPCX",
+   "agent": "market",
+   "payload_hash": "0xfe5cb6c769492a8a7aab232c21203b1a34ed0a5e09c7b6873b4fb50b110ce95e",
+   "payload": {
+    "agent": "market",
+    "symbol": "SPCX",
+    "venue": "both",
+    "tone": "caution",
+    "headline": "private company, no public stock",
+    "reasoning": [
+     "SpaceX isn't listed on a stock exchange, so there are no market hours, halts or public filings to check.",
+     "Treat this token as a bet on the company's private value, with no public market to keep its price in line."
+    ],
+    "data": {
+     "asset_class": "private"
+    },
+    "inputs": []
+   },
+   "entry_hash": "0x01d67d36326fc75d3385b221d49ad23b058eb34d0e25e4e0bab73de7ce5a56e3"
+  },
+  {
+   "seq": 36,
+   "prev_hash": "0x01d67d36326fc75d3385b221d49ad23b058eb34d0e25e4e0bab73de7ce5a56e3",
+   "kind": "super_decision",
+   "symbol": "SPCX",
+   "agent": "super",
+   "payload_hash": "0xe463eb082a9e9b083739a444690102926b52b6ee7be43cda4e98809c9b05f6e4",
+   "payload": {
+    "symbol": "SPCX",
+    "tone": "caution",
+    "line": "Solana needs care: price set only by trading, private company, no public stock.",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "price set only by trading",
+       "private company, no public stock"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0x4dfc1b4fe28f543f15807bb501d97625d056d34b7365d4f62beeca81514dc2c5"
+  },
+  {
+   "seq": 37,
+   "prev_hash": "0x4dfc1b4fe28f543f15807bb501d97625d056d34b7365d4f62beeca81514dc2c5",
+   "kind": "agent_inputs",
+   "symbol": "SPY",
+   "agent": null,
+   "payload_hash": "0xcb7a464b7c33d3ae72f411ac5d5e4ea18f8f618a4ca9834cf94d4c00d14763a8",
+   "payload": {
+    "symbol": "SPY",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "sp500-xstock",
+     "symbol": "spyx",
+     "name": "SP500 xStock",
+     "price_usd": 728.22,
+     "volume_24h_usd": 1179601,
+     "market_cap_usd": 84625309,
+     "change_24h_pct": -0.01371,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+      "price_usd": 733.9007830569651,
+      "volume_24h_usd": 1282556.08380553,
+      "total_reserve_usd": 2672158.5111176968,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "SPY",
+     "evidence_hash": "0x7847b1bf1600ccb1eb404de959ce78ab405eb515ad92b94cc39f1cc8824a02fe",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 728.475,
+     "token_price_usd": 731.377868,
+     "multiplier": 1.003984856564,
+     "session": "closed",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "clear",
+      "line": "Price fresh, sources agree, market closed, no corporate action pending.",
+      "parts": [
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "market closed",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       },
+       {
+        "topic": "corporate_action",
+        "text": "no corporate action pending",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_SPY"
+    }
+   },
+   "entry_hash": "0x37cd9aaca908a4698f7dfe9e6e7e7c16da55a3b2283f4948967ab563cfd15065"
+  },
+  {
+   "seq": 38,
+   "prev_hash": "0x37cd9aaca908a4698f7dfe9e6e7e7c16da55a3b2283f4948967ab563cfd15065",
+   "kind": "agent_finding",
+   "symbol": "SPY",
+   "agent": "price",
+   "payload_hash": "0xb56f9f5f3b6b020928208545b24a04d6526f9df66f3abf09b7d4e7f9dc7ecd6e",
+   "payload": {
+    "agent": "price",
+    "symbol": "SPY",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $728.22, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 728.22,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xda56022d7df9991031913472c8bd0e953378ce324eb1a87348299376853ea371"
+  },
+  {
+   "seq": 39,
+   "prev_hash": "0xda56022d7df9991031913472c8bd0e953378ce324eb1a87348299376853ea371",
+   "kind": "agent_finding",
+   "symbol": "SPY",
+   "agent": "peg",
+   "payload_hash": "0xce65695d05fde71d4e0137bfa3330329fc354902fb0b6800fe52b5be6933592e",
+   "payload": {
+    "agent": "peg",
+    "symbol": "SPY",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "on peg (0.04%)",
+    "reasoning": [
+     "The xStock trades at $728.22 and one SPY share is $728.48 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.04% below the stock."
+    ],
+    "data": {
+     "token_price_usd": 728.22,
+     "reference_usd": 728.48,
+     "gap_bps": -4,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_SPY"
+    ]
+   },
+   "entry_hash": "0xdb3d7becd07336c57c12e636d003c2dff9001388bdc308b7fd43cf47266b8fa9"
+  },
+  {
+   "seq": 40,
+   "prev_hash": "0xdb3d7becd07336c57c12e636d003c2dff9001388bdc308b7fd43cf47266b8fa9",
+   "kind": "agent_finding",
+   "symbol": "SPY",
+   "agent": "liquidity",
+   "payload_hash": "0x65dc457b62e61babe5708b1507d5efc48909fd06f1b42dc46dc8807917c0ed3c",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "SPY",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "$2.7M in pools, $1.3M traded in 24h",
+    "reasoning": [
+     "On-chain pools hold $2.7M in total.",
+     "$1.3M traded in the last 24 hours.",
+     "That is deep enough for the quoted price to hold for ordinary trade sizes."
+    ],
+    "data": {
+     "total_reserve_usd": 2672158.51,
+     "volume_24h_usd": 1282556.08
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xbf6a466c7299baa6da6482686921d695e1e64b23e74fc53ee42e87e194938051"
+  },
+  {
+   "seq": 41,
+   "prev_hash": "0xbf6a466c7299baa6da6482686921d695e1e64b23e74fc53ee42e87e194938051",
+   "kind": "agent_finding",
+   "symbol": "SPY",
+   "agent": "market",
+   "payload_hash": "0x1e341203887a4ed49a6a2a031e869fdbf6206e397383a9d99c76a86cba2a8489",
+   "payload": {
+    "agent": "market",
+    "symbol": "SPY",
+    "venue": "both",
+    "tone": "clear",
+    "headline": "market closed, no corporate action pending",
+    "reasoning": [
+     "nortAI's signed SPY proof reads: \"Price fresh, sources agree, market closed, no corporate action pending.\"",
+     "Robinhood's session clock says closed."
+    ],
+    "data": {
+     "session": "closed",
+     "trading_halt": false,
+     "proof_verdict": "Price fresh, sources agree, market closed, no corporate action pending."
+    },
+    "inputs": [
+     "nortai_evidence_SPY"
+    ]
+   },
+   "entry_hash": "0x828238f1169624662a0e39839eecbb92ed10259e8b995527278e1b5d9f652d1e"
+  },
+  {
+   "seq": 42,
+   "prev_hash": "0x828238f1169624662a0e39839eecbb92ed10259e8b995527278e1b5d9f652d1e",
+   "kind": "super_decision",
+   "symbol": "SPY",
+   "agent": "super",
+   "payload_hash": "0xcba88b766b048d6b2b0d6c663b0375ba5da8227d40a3ae04508796048b6cc542",
+   "payload": {
+    "symbol": "SPY",
+    "tone": "clear",
+    "line": "Solana checks out.",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "pass",
+      "reasons": []
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0x8affd9171c10f64272b3c488ba168a22bf8d66a3c566fd5c6b84489ef86e5ecf"
+  },
+  {
+   "seq": 43,
+   "prev_hash": "0x8affd9171c10f64272b3c488ba168a22bf8d66a3c566fd5c6b84489ef86e5ecf",
+   "kind": "agent_inputs",
+   "symbol": "GOOGL",
+   "agent": null,
+   "payload_hash": "0x93700a3ec4edaeeaa7fd8cf5a178f4c2a2a63ff4dd8cf11bd80711f959283492",
+   "payload": {
+    "symbol": "GOOGL",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "alphabet-xstock",
+     "symbol": "googlx",
+     "name": "Alphabet xStock",
+     "price_usd": 286.43,
+     "volume_24h_usd": 1130801,
+     "market_cap_usd": 66404603,
+     "change_24h_pct": 0.06796,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+      "price_usd": 287.72982419798177,
+      "volume_24h_usd": 1101177.11493856,
+      "total_reserve_usd": 1609780.86870775,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "GOOGL",
+     "evidence_hash": "0x1c5d6f98c2a5d70c73b31dd28c1931b7bf1e18d603ca309bd85ed2c09bc1cf64",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 284.335,
+     "token_price_usd": 284.542035,
+     "multiplier": 1.000728137619,
+     "session": "closed",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "clear",
+      "line": "Price fresh, sources agree, market closed, corporate action completed recently.",
+      "parts": [
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj",
+         "sig_agreement_chainlink_24_7_1_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "market closed",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       },
+       {
+        "topic": "corporate_action",
+        "text": "corporate action completed recently",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_GOOGL"
+    }
+   },
+   "entry_hash": "0xe2edeb8c8ff609d614d821f23fc4f51f2541908c684f11fe7719e47f322868e8"
+  },
+  {
+   "seq": 44,
+   "prev_hash": "0xe2edeb8c8ff609d614d821f23fc4f51f2541908c684f11fe7719e47f322868e8",
+   "kind": "agent_finding",
+   "symbol": "GOOGL",
+   "agent": "price",
+   "payload_hash": "0xbda100e8584f5f4d0fbb14c4fd6df061f77f5c0b00292d1a47dea77ba7392d7a",
+   "payload": {
+    "agent": "price",
+    "symbol": "GOOGL",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $286.43, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 286.43,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xb04e514a066779cfda5b143a9548f35a8479825bebcb476b088379d29d85a381"
+  },
+  {
+   "seq": 45,
+   "prev_hash": "0xb04e514a066779cfda5b143a9548f35a8479825bebcb476b088379d29d85a381",
+   "kind": "agent_finding",
+   "symbol": "GOOGL",
+   "agent": "peg",
+   "payload_hash": "0xaf8aeebf486635a23a8e307179f1ec6c47c4c34ecfd2fb6787445e72e111fcb2",
+   "payload": {
+    "agent": "peg",
+    "symbol": "GOOGL",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "0.74% over the stock",
+    "reasoning": [
+     "The xStock trades at $286.43 and one GOOGL share is $284.33 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.74% above the stock."
+    ],
+    "data": {
+     "token_price_usd": 286.43,
+     "reference_usd": 284.33,
+     "gap_bps": 74,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_GOOGL"
+    ]
+   },
+   "entry_hash": "0x1f5c8d36a48e2fae41e6a7380e9080362640eb177775bc688060a4c713b33cdb"
+  },
+  {
+   "seq": 46,
+   "prev_hash": "0x1f5c8d36a48e2fae41e6a7380e9080362640eb177775bc688060a4c713b33cdb",
+   "kind": "agent_finding",
+   "symbol": "GOOGL",
+   "agent": "liquidity",
+   "payload_hash": "0xca45f3a71276a6717a6dbe9f4ab6965c8f909c4bbbfdba1d96e7831f34355d1a",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "GOOGL",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "$1.6M in pools, $1.1M traded in 24h",
+    "reasoning": [
+     "On-chain pools hold $1.6M in total.",
+     "$1.1M traded in the last 24 hours.",
+     "That is deep enough for the quoted price to hold for ordinary trade sizes."
+    ],
+    "data": {
+     "total_reserve_usd": 1609780.87,
+     "volume_24h_usd": 1101177.11
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xf0bf186e9dfe3ad412e30749704a2d8cdcb0381060efebf0035a82abdac3c7f6"
+  },
+  {
+   "seq": 47,
+   "prev_hash": "0xf0bf186e9dfe3ad412e30749704a2d8cdcb0381060efebf0035a82abdac3c7f6",
+   "kind": "agent_finding",
+   "symbol": "GOOGL",
+   "agent": "market",
+   "payload_hash": "0x6923331efde446ce8ee91af20f6cc55e1a928e21badae117f9f28d991d0244d9",
+   "payload": {
+    "agent": "market",
+    "symbol": "GOOGL",
+    "venue": "both",
+    "tone": "clear",
+    "headline": "market closed, corporate action completed recently",
+    "reasoning": [
+     "nortAI's signed GOOGL proof reads: \"Price fresh, sources agree, market closed, corporate action completed recently.\"",
+     "Robinhood's session clock says closed."
+    ],
+    "data": {
+     "session": "closed",
+     "trading_halt": false,
+     "proof_verdict": "Price fresh, sources agree, market closed, corporate action completed recently."
+    },
+    "inputs": [
+     "nortai_evidence_GOOGL"
+    ]
+   },
+   "entry_hash": "0x3662aba9f2d0f3415c673ec6fde3151d95c6e0567ef70710d3c2bd03770bf79c"
+  },
+  {
+   "seq": 48,
+   "prev_hash": "0x3662aba9f2d0f3415c673ec6fde3151d95c6e0567ef70710d3c2bd03770bf79c",
+   "kind": "super_decision",
+   "symbol": "GOOGL",
+   "agent": "super",
+   "payload_hash": "0xe918fcef0060b85125b02a6b906cce04cca43d06fee4e3bbec7411df094508de",
+   "payload": {
+    "symbol": "GOOGL",
+    "tone": "caution",
+    "line": "Solana needs care: 0.74% over the stock.",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "0.74% over the stock"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0x6a47e67d7790429b4393ad82d7cb5fa02a48ea31472e024503482364f08a9fce"
+  },
+  {
+   "seq": 49,
+   "prev_hash": "0x6a47e67d7790429b4393ad82d7cb5fa02a48ea31472e024503482364f08a9fce",
+   "kind": "agent_inputs",
+   "symbol": "ANT",
+   "agent": null,
+   "payload_hash": "0x7f1ed555d92596445fa510f276906d1fb9f53d0201f1664904df830d1bfff21d",
+   "payload": {
+    "symbol": "ANT",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "anthropic-xstock",
+     "symbol": "antx",
+     "name": "Anthropic xStock",
+     "price_usd": 151.41,
+     "volume_24h_usd": 1122977,
+     "market_cap_usd": 33121834,
+     "change_24h_pct": -1.66152,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+      "price_usd": 150.9779004897133,
+      "volume_24h_usd": 64966.783089104,
+      "total_reserve_usd": 62952.87590011669,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": null
+   },
+   "entry_hash": "0xae2119634acd7ea01c21d79ee1e60d9c20103d41b0d2f98ec8cf89dfecb47d3d"
+  },
+  {
+   "seq": 50,
+   "prev_hash": "0xae2119634acd7ea01c21d79ee1e60d9c20103d41b0d2f98ec8cf89dfecb47d3d",
+   "kind": "agent_finding",
+   "symbol": "ANT",
+   "agent": "price",
+   "payload_hash": "0x1f3f8642f3133b3b636d4dfda56dfe2da96e1ee46a00c60434c5818a51edd181",
+   "payload": {
+    "agent": "price",
+    "symbol": "ANT",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $151.41, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 151.41,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x257e8be6e592c4ce5bb78ccf5c1837268601d511fadc3df1d396d07bc08841b4"
+  },
+  {
+   "seq": 51,
+   "prev_hash": "0x257e8be6e592c4ce5bb78ccf5c1837268601d511fadc3df1d396d07bc08841b4",
+   "kind": "agent_finding",
+   "symbol": "ANT",
+   "agent": "peg",
+   "payload_hash": "0x2de5ae47913aa51b5c9d333dbbf33bfaf75d0f93ac4be37af887227f1c3745e5",
+   "payload": {
+    "agent": "peg",
+    "symbol": "ANT",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "price set only by trading",
+    "reasoning": [
+     "Anthropic is a private company, so there is no public share price to compare the token with.",
+     "The token's price comes only from people trading it, and can move far from what the company is worth."
+    ],
+    "data": {
+     "asset_class": "private",
+     "token_price_usd": 151.41
+    },
+    "inputs": [
+     "cg_markets_xstocks"
+    ]
+   },
+   "entry_hash": "0x7e034e98c068745122d0c09bbe245fa6e8137bd7b393fdf92177421cdae9dc3d"
+  },
+  {
+   "seq": 52,
+   "prev_hash": "0x7e034e98c068745122d0c09bbe245fa6e8137bd7b393fdf92177421cdae9dc3d",
+   "kind": "agent_finding",
+   "symbol": "ANT",
+   "agent": "liquidity",
+   "payload_hash": "0x34f730c280a2e59bd690256c41c78ce5c31ce18a9e44c6cce5277d67d44ccc85",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "ANT",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "thin pools ($63k), low volume ($65k in 24h)",
+    "reasoning": [
+     "On-chain pools hold $63k in total.",
+     "$65k traded in the last 24 hours.",
+     "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+    ],
+    "data": {
+     "total_reserve_usd": 62952.88,
+     "volume_24h_usd": 64966.78
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x9e8f3a7962e799b19bdce419c4d76fb405011b62fcc7977412bbafef81d74046"
+  },
+  {
+   "seq": 53,
+   "prev_hash": "0x9e8f3a7962e799b19bdce419c4d76fb405011b62fcc7977412bbafef81d74046",
+   "kind": "agent_finding",
+   "symbol": "ANT",
+   "agent": "market",
+   "payload_hash": "0x188ee148d96806dd77e24c646101da91383793d7b4b49ea4a540467c86c76927",
+   "payload": {
+    "agent": "market",
+    "symbol": "ANT",
+    "venue": "both",
+    "tone": "caution",
+    "headline": "private company, no public stock",
+    "reasoning": [
+     "Anthropic isn't listed on a stock exchange, so there are no market hours, halts or public filings to check.",
+     "Treat this token as a bet on the company's private value, with no public market to keep its price in line."
+    ],
+    "data": {
+     "asset_class": "private"
+    },
+    "inputs": []
+   },
+   "entry_hash": "0xbc8efbc0cb34d39724b4dc2cb7e654225950ca8b9b8e1f326588ee80b45ece3e"
+  },
+  {
+   "seq": 54,
+   "prev_hash": "0xbc8efbc0cb34d39724b4dc2cb7e654225950ca8b9b8e1f326588ee80b45ece3e",
+   "kind": "super_decision",
+   "symbol": "ANT",
+   "agent": "super",
+   "payload_hash": "0x3e24796d95daf0825c0deeb47984ef652dd920a3d4b1d3c0aca689b5201db4c9",
+   "payload": {
+    "symbol": "ANT",
+    "tone": "caution",
+    "line": "Solana needs care: price set only by trading, thin pools ($63k), low volume ($65k in 24h).",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "price set only by trading",
+       "thin pools ($63k), low volume ($65k in 24h)"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0x3b0a314a1b5574a0c0e24c40615c7523eb1a698341a0652f9c9b4f573f5c2571"
+  },
+  {
+   "seq": 55,
+   "prev_hash": "0x3b0a314a1b5574a0c0e24c40615c7523eb1a698341a0652f9c9b4f573f5c2571",
+   "kind": "agent_inputs",
+   "symbol": "HOOD",
+   "agent": null,
+   "payload_hash": "0x22a63d7f9f45453426f78ee59beabcb0b4d2dc9f15cb8987e413389945139f8c",
+   "payload": {
+    "symbol": "HOOD",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "robinhood-xstock",
+     "symbol": "hoodx",
+     "name": "Robinhood xStock",
+     "price_usd": 74.42,
+     "volume_24h_usd": 1044676,
+     "market_cap_usd": 8301463,
+     "change_24h_pct": 0.06949,
+     "last_updated": "2026-12-20T20:13:57.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+      "price_usd": 74.92799440186994,
+      "volume_24h_usd": 25284.4738412304,
+      "total_reserve_usd": 903039.0351122736,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": null
+   },
+   "entry_hash": "0x4baf28cd2d2fd4e8606f7ef3104ecf0a0804c1b6090cea0d17b7d6c8f517a43e"
+  },
+  {
+   "seq": 56,
+   "prev_hash": "0x4baf28cd2d2fd4e8606f7ef3104ecf0a0804c1b6090cea0d17b7d6c8f517a43e",
+   "kind": "agent_finding",
+   "symbol": "HOOD",
+   "agent": "price",
+   "payload_hash": "0x16380c188ac15e95d579990920cd3311440ce046b274455019499765ae75fcfd",
+   "payload": {
+    "agent": "price",
+    "symbol": "HOOD",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $74.42, last updated 37 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 74.42,
+     "updated_at": "2026-12-20T20:13:57.000Z",
+     "age_sec": 37
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x09024fc7f482cee218dbefd0b899786d4508b3df21983068db701bce131509a0"
+  },
+  {
+   "seq": 57,
+   "prev_hash": "0x09024fc7f482cee218dbefd0b899786d4508b3df21983068db701bce131509a0",
+   "kind": "agent_finding",
+   "symbol": "HOOD",
+   "agent": "peg",
+   "payload_hash": "0xea4a973f1cd9cc53136d5aa92d63157866185ca46996f3159954a2c3a9725a0c",
+   "payload": {
+    "agent": "peg",
+    "symbol": "HOOD",
+    "venue": "solana",
+    "tone": "no_data",
+    "headline": "no stock reference",
+    "reasoning": [
+     "nortAI had no proven HOOD stock price for this check, so the peg can't be measured."
+    ],
+    "data": {},
+    "inputs": [
+     "cg_markets_xstocks"
+    ]
+   },
+   "entry_hash": "0xab01bde91dd11edec38b9c6b2d4b959e4033acb56891c0b2117ae8356e43b807"
+  },
+  {
+   "seq": 58,
+   "prev_hash": "0xab01bde91dd11edec38b9c6b2d4b959e4033acb56891c0b2117ae8356e43b807",
+   "kind": "agent_finding",
+   "symbol": "HOOD",
+   "agent": "liquidity",
+   "payload_hash": "0xac6b3e56803a6ce99790a0383af5464d7eb0da09282d23a53b6cda0f8e87ad92",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "HOOD",
+    "venue": "solana",
+    "tone": "caution",
+    "headline": "low volume ($25k in 24h)",
+    "reasoning": [
+     "On-chain pools hold $903k in total.",
+     "$25k traded in the last 24 hours.",
+     "Thin markets are where long-tail prices drift, so treat the quoted price with care."
+    ],
+    "data": {
+     "total_reserve_usd": 903039.04,
+     "volume_24h_usd": 25284.47
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xb02bf7449dc749d91ddb3173aebe56dbc7cde7277cd9ff3752133415950967d3"
+  },
+  {
+   "seq": 59,
+   "prev_hash": "0xb02bf7449dc749d91ddb3173aebe56dbc7cde7277cd9ff3752133415950967d3",
+   "kind": "agent_finding",
+   "symbol": "HOOD",
+   "agent": "market",
+   "payload_hash": "0x87c4b89bca47bc15e0ba319a2e7bd710f3b5a8ea5dcbc1e71cb339c7ddc7103d",
+   "payload": {
+    "agent": "market",
+    "symbol": "HOOD",
+    "venue": "both",
+    "tone": "no_data",
+    "headline": "market not checked",
+    "reasoning": [
+     "nortAI could not build a signed HOOD evidence package for this check, so market hours, halts and corporate actions are unknown."
+    ],
+    "data": {},
+    "inputs": []
+   },
+   "entry_hash": "0xfb6fe545c68d58c7a20985ea4445a2bb91a18668410b10cc10bcead4254ec516"
+  },
+  {
+   "seq": 60,
+   "prev_hash": "0xfb6fe545c68d58c7a20985ea4445a2bb91a18668410b10cc10bcead4254ec516",
+   "kind": "super_decision",
+   "symbol": "HOOD",
+   "agent": "super",
+   "payload_hash": "0x4c5ce31d3e66c777cf89db5a21fa16cb30577c4dbdd8c37b8ae9df70cdf63388",
+   "payload": {
+    "symbol": "HOOD",
+    "tone": "caution",
+    "line": "Solana needs care: no stock reference, low volume ($25k in 24h).",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "no stock reference",
+       "low volume ($25k in 24h)"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0xb3deed5190e89ee5de5022e7f8918c594df79aed3b96d516b94fc9a428a37248"
+  }
+ ],
+ "head_hash": "0xb3deed5190e89ee5de5022e7f8918c594df79aed3b96d516b94fc9a428a37248",
+ "signature": {
+  "scheme": "eip712",
+  "domain": {
+   "name": "NortAI",
+   "version": "1",
+   "chainId": 4663
+  },
+  "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+  "signature": "0x7f1f07c6ef39588b1a98a5ebc5e59604571e0d85ac81012fc92b2d9f8b4bc7cf0dfd91fb91d2ba71d495d7db2d11bcfb34f986b0ab32153d7a660d747e31ce8d1c"
+ },
+ "anchor": {
+  "chain": "solana",
+  "cluster": "mainnet-beta",
+  "program": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "memo": "nortai:council:v1 run=cr_ff45da2fa1a058fc head=0xb3deed5190e89ee5de5022e7f8918c594df79aed3b96d516b94fc9a428a37248",
+  "tx_signature": "4ZbhBZDYUgDBLkykhJXEYmBWvxT97bJSF8BDs8gypAWE6t7kyvtFDZfu3dyiS85yKoxtVfxFATZS4NnEka8arfNL",
+  "payer": "A33Ga3DFJJCZE3HRoVFwo7oyravxMPaUp5qxiZinDRo7",
+  "sent_at": "2026-12-20T20:14:34.840Z",
+  "explorer_url": "https://explorer.solana.com/tx/4ZbhBZDYUgDBLkykhJXEYmBWvxT97bJSF8BDs8gypAWE6t7kyvtFDZfu3dyiS85yKoxtVfxFATZS4NnEka8arfNL"
+ },
+ "anchor_note": null
+}

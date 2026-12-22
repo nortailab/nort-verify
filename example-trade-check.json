@@ -1,0 +1,562 @@
+{
+ "schema": "nortai/stock-token-council@0.1",
+ "run_id": "cr_b440d444c206b7d2",
+ "checked_at": "2026-12-22T10:00:25.393Z",
+ "symbols": [
+  "NVDA"
+ ],
+ "decisions": [
+  {
+   "symbol": "NVDA",
+   "tone": "caution",
+   "line": "Solana needs care: corporate action in progress.",
+   "venues": [
+    {
+     "venue": "solana",
+     "status": "care",
+     "reasons": [
+      "corporate action in progress"
+     ]
+    }
+   ],
+   "rules_version": "council-rules@1.0.0"
+  }
+ ],
+ "findings": [
+  {
+   "agent": "price",
+   "symbol": "NVDA",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "price fresh",
+   "reasoning": [
+    "Solana price is $135.45, last updated 90 s before this check.",
+    "That is within the 15 min freshness window."
+   ],
+   "data": {
+    "price_usd": 135.45,
+    "updated_at": "2026-12-22T09:58:55.000Z",
+    "age_sec": 90
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "peg",
+   "symbol": "NVDA",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "on peg (0.14%)",
+   "reasoning": [
+    "The xStock trades at $135.45 and one NVDA share is $135.26 in nortAI's signed proof (1 token compared to 1 share).",
+    "That is 0.14% above the stock."
+   ],
+   "data": {
+    "token_price_usd": 135.45,
+    "reference_usd": 135.26,
+    "gap_bps": 14,
+    "market_open": false
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "nortai_evidence_NVDA"
+   ]
+  },
+  {
+   "agent": "liquidity",
+   "symbol": "NVDA",
+   "venue": "solana",
+   "tone": "clear",
+   "headline": "$4.3M in pools, $7.4M traded in 24h",
+   "reasoning": [
+    "On-chain pools hold $4.3M in total.",
+    "$7.4M traded in the last 24 hours.",
+    "That is deep enough for the quoted price to hold for ordinary trade sizes."
+   ],
+   "data": {
+    "total_reserve_usd": 4251918.26,
+    "volume_24h_usd": 7375604.68
+   },
+   "inputs": [
+    "cg_markets_xstocks",
+    "cg_onchain_solana"
+   ]
+  },
+  {
+   "agent": "market",
+   "symbol": "NVDA",
+   "venue": "both",
+   "tone": "caution",
+   "headline": "corporate action in progress",
+   "reasoning": [
+    "nortAI's signed NVDA proof reads: \"Corporate action in progress, price fresh, sources agree, overnight session open.\"",
+    "Robinhood's session clock says overnight."
+   ],
+   "data": {
+    "session": "overnight",
+    "trading_halt": false,
+    "proof_verdict": "Corporate action in progress, price fresh, sources agree, overnight session open."
+   },
+   "inputs": [
+    "nortai_evidence_NVDA"
+   ]
+  }
+ ],
+ "summary": null,
+ "summary_note": "AI summary not requested.",
+ "trade_check": {
+  "rules_version": "trade-gate@1.1.0",
+  "intent": {
+   "symbol": "NVDA",
+   "side": "buy",
+   "amount_usd": 10000,
+   "venue": "solana"
+  },
+  "action": "caution",
+  "line": "Caution: NVDAx on Solana, buy $10k. Corporate action in progress.",
+  "reasons": [
+   {
+    "source": "price",
+    "tone": "clear",
+    "text": "price fresh"
+   },
+   {
+    "source": "peg",
+    "tone": "clear",
+    "text": "on peg (0.14%)"
+   },
+   {
+    "source": "liquidity",
+    "tone": "clear",
+    "text": "$4.3M in pools, $7.4M traded in 24h"
+   },
+   {
+    "source": "market",
+    "tone": "caution",
+    "text": "corporate action in progress"
+   },
+   {
+    "source": "size",
+    "tone": "clear",
+    "text": "about 0% price impact for $10k on Jupiter's best route (GoonFi V2, BisonFi, Raydium CLMM, Whirlpool)"
+   }
+  ],
+  "estimate": {
+   "quoted_price_usd": 135.9030015444466,
+   "token_amount": 73.581892,
+   "pool_reserve_usd": 4251918.26420263,
+   "price_impact_pct": 0,
+   "price_impact_source": "jupiter",
+   "route": [
+    "GoonFi V2",
+    "BisonFi",
+    "Raydium CLMM",
+    "Whirlpool"
+   ],
+   "share_of_24h_volume_pct": 0.1
+  }
+ },
+ "entries": [
+  {
+   "seq": 0,
+   "prev_hash": "0x69138283bc42454e6c4036c41eafb2a7d5f9f1d66c38f063a79addf716f25e08",
+   "kind": "run_header",
+   "symbol": null,
+   "agent": null,
+   "payload_hash": "0xca0709cddbf3c1ae11018a909d93cad094b22555aebb956f0f390aa20ab97853",
+   "payload": {
+    "schema": "nortai/stock-token-council@0.1",
+    "run_id": "cr_b440d444c206b7d2",
+    "checked_at": "2026-12-22T10:00:25.393Z",
+    "symbols": [
+     "NVDA"
+    ],
+    "rules_version": "council-rules@1.0.0",
+    "thresholds": {
+     "priceCautionAgeSec": 900,
+     "priceStaleAgeSec": 7200,
+     "crossChainCautionBps": 100,
+     "crossChainProblemBps": 300,
+     "pegCautionBps": 50,
+     "pegProblemBps": 200,
+     "reserveCautionUsd": 250000,
+     "reserveProblemUsd": 50000,
+     "volumeCautionUsd": 100000,
+     "volumeProblemUsd": 10000
+    },
+    "sources": [
+     {
+      "id": "cg_markets_xstocks",
+      "name": "CoinGecko markets: xStocks (Solana)",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=xstocks-ecosystem&per_page=250&page=1",
+      "observed_at": "2026-12-22T10:00:25.393Z",
+      "raw_hash": "0x2da787efaeaff02e628ad9bb2645a40c1420728a665b84bf1f85bca5e948e3c4",
+      "ok": true
+     },
+     {
+      "id": "cg_coin_platforms",
+      "name": "CoinGecko coin list with platforms",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/coins/list?include_platform=true",
+      "observed_at": "2026-12-22T10:00:25.592Z",
+      "raw_hash": "0xf3ffb81ecb14f91c2bd1c96b6716ede251693ceaa38702548170c7a753bcecb0",
+      "ok": true
+     },
+     {
+      "id": "cg_onchain_solana",
+      "name": "CoinGecko on-chain token prices (Solana)",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh?include_24hr_vol=true&include_total_reserve_in_usd=true",
+      "observed_at": "2026-12-22T10:00:26.852Z",
+      "raw_hash": "0xe1e1a176a2feada416bb7530945df69b4a809c722f4ab0dc1a1b5c5f53ef09fa",
+      "ok": true
+     },
+     {
+      "id": "nortai_evidence_NVDA",
+      "name": "nortAI signed evidence: NVDA",
+      "endpoint": "/v1/assets/NVDA/state",
+      "observed_at": "2026-12-22T10:00:25.395Z",
+      "raw_hash": "0xc220b296af38f074abac9372a77aa28f6601ca3431eaecd7724e3a737ca9aa88",
+      "ok": true
+     }
+    ],
+    "prev_run_head": "0x69138283bc42454e6c4036c41eafb2a7d5f9f1d66c38f063a79addf716f25e08",
+    "trade": {
+     "symbol": "NVDA",
+     "side": "buy",
+     "amount_usd": 10000,
+     "venue": "solana"
+    },
+    "trade_quote": {
+     "source": "jupiter",
+     "ok": true,
+     "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh&amount=10000000000&swapMode=ExactIn&slippageBps=50",
+     "observed_at": "2026-12-22T10:00:25.393Z",
+     "swap_mode": "ExactIn",
+     "in_amount": "10000000000",
+     "out_amount": "7362358279",
+     "price_impact_pct": 0,
+     "route": [
+      "GoonFi V2",
+      "BisonFi",
+      "Raydium CLMM",
+      "Whirlpool"
+     ],
+     "raw_hash": "0xb7a68338e521e10ab06bd1fc33a725ed1ed8f8668149f4f2b52a9581e6d99798"
+    }
+   },
+   "entry_hash": "0xd118155aa2770d33185e92c89af2f7a3213e43629f218f61b3cc73d3d76fc096"
+  },
+  {
+   "seq": 1,
+   "prev_hash": "0xd118155aa2770d33185e92c89af2f7a3213e43629f218f61b3cc73d3d76fc096",
+   "kind": "agent_inputs",
+   "symbol": "NVDA",
+   "agent": null,
+   "payload_hash": "0x68a11d15db524e2e508aefa357459a798a508df712b424b2e9b20952a4bec85c",
+   "payload": {
+    "symbol": "NVDA",
+    "venues": [
+     "solana"
+    ],
+    "solana": {
+     "venue": "solana",
+     "coin_id": "nvidia-xstock",
+     "symbol": "nvdax",
+     "name": "NVIDIA xStock",
+     "price_usd": 135.45,
+     "volume_24h_usd": 8165117,
+     "market_cap_usd": 149765960,
+     "change_24h_pct": -6.94277,
+     "last_updated": "2026-12-22T09:58:55.000Z",
+     "source_id": "cg_markets_xstocks",
+     "onchain": {
+      "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "price_usd": 135.9030015444466,
+      "volume_24h_usd": 7375604.68384636,
+      "total_reserve_usd": 4251918.26420263,
+      "last_trade_at": null,
+      "source_id": "cg_onchain_solana"
+     }
+    },
+    "robinhood_chain": null,
+    "reference": {
+     "symbol": "NVDA",
+     "evidence_hash": "0xc220b296af38f074abac9372a77aa28f6601ca3431eaecd7724e3a737ca9aa88",
+     "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+     "share_price_usd": 135.26,
+     "token_price_usd": 135.51455,
+     "multiplier": 1.001881931119,
+     "session": "overnight",
+     "trading_halt": false,
+     "verdict": {
+      "tone": "caution",
+      "line": "Corporate action in progress, price fresh, sources agree, overnight session open.",
+      "parts": [
+       {
+        "topic": "corporate_action",
+        "text": "corporate action in progress",
+        "tone": "caution",
+        "signal_ids": [
+         "sig_corporate_action"
+        ]
+       },
+       {
+        "topic": "price",
+        "text": "price fresh",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_freshness_rhj_price"
+        ]
+       },
+       {
+        "topic": "agreement",
+        "text": "sources agree",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_agreement_multiplier",
+         "sig_agreement_chainlink_0_vs_rhj",
+         "sig_agreement_chainlink_24_7_1_vs_rhj"
+        ]
+       },
+       {
+        "topic": "market",
+        "text": "overnight session open",
+        "tone": "clear",
+        "signal_ids": [
+         "sig_session_availability"
+        ]
+       }
+      ],
+      "rules_version": "verdict-rules@1.0.0"
+     },
+     "source_id": "nortai_evidence_NVDA"
+    }
+   },
+   "entry_hash": "0xbe9a6604ca991844b29fb1cc4b87d8d64ae3c4c81306563baaa780ef33c72652"
+  },
+  {
+   "seq": 2,
+   "prev_hash": "0xbe9a6604ca991844b29fb1cc4b87d8d64ae3c4c81306563baaa780ef33c72652",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "price",
+   "payload_hash": "0x194c12362ca398e7735cd86bb0af99469aba21a3e564a7012db00b8d7d21f7de",
+   "payload": {
+    "agent": "price",
+    "symbol": "NVDA",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "price fresh",
+    "reasoning": [
+     "Solana price is $135.45, last updated 90 s before this check.",
+     "That is within the 15 min freshness window."
+    ],
+    "data": {
+     "price_usd": 135.45,
+     "updated_at": "2026-12-22T09:58:55.000Z",
+     "age_sec": 90
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0xe634324f01ba59582e337f983c030928d40ad05f4cbbe520f87287b71a62e6ab"
+  },
+  {
+   "seq": 3,
+   "prev_hash": "0xe634324f01ba59582e337f983c030928d40ad05f4cbbe520f87287b71a62e6ab",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "peg",
+   "payload_hash": "0x8325f8f819dc684fd175a3ca3f7d111421961c1f9fc09122da74805d701f7843",
+   "payload": {
+    "agent": "peg",
+    "symbol": "NVDA",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "on peg (0.14%)",
+    "reasoning": [
+     "The xStock trades at $135.45 and one NVDA share is $135.26 in nortAI's signed proof (1 token compared to 1 share).",
+     "That is 0.14% above the stock."
+    ],
+    "data": {
+     "token_price_usd": 135.45,
+     "reference_usd": 135.26,
+     "gap_bps": 14,
+     "market_open": false
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "nortai_evidence_NVDA"
+    ]
+   },
+   "entry_hash": "0xaf3c850f25b003801d272b6b498d858d8e928e4ae7a6f927a88fab4ce8114890"
+  },
+  {
+   "seq": 4,
+   "prev_hash": "0xaf3c850f25b003801d272b6b498d858d8e928e4ae7a6f927a88fab4ce8114890",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "liquidity",
+   "payload_hash": "0x62a0285820ae52d432a2461313f2c12f2c80ae1296c11b5a698c0679c7a23457",
+   "payload": {
+    "agent": "liquidity",
+    "symbol": "NVDA",
+    "venue": "solana",
+    "tone": "clear",
+    "headline": "$4.3M in pools, $7.4M traded in 24h",
+    "reasoning": [
+     "On-chain pools hold $4.3M in total.",
+     "$7.4M traded in the last 24 hours.",
+     "That is deep enough for the quoted price to hold for ordinary trade sizes."
+    ],
+    "data": {
+     "total_reserve_usd": 4251918.26,
+     "volume_24h_usd": 7375604.68
+    },
+    "inputs": [
+     "cg_markets_xstocks",
+     "cg_onchain_solana"
+    ]
+   },
+   "entry_hash": "0x6bfeddaae82f864d709f6369c6a23de201a90b5e7080b975cd4904b1a73a9ee0"
+  },
+  {
+   "seq": 5,
+   "prev_hash": "0x6bfeddaae82f864d709f6369c6a23de201a90b5e7080b975cd4904b1a73a9ee0",
+   "kind": "agent_finding",
+   "symbol": "NVDA",
+   "agent": "market",
+   "payload_hash": "0xd9c5cf31e778ff9de2690db1e8c0b2e589e2ab3dc180d16e724a830a56d28f30",
+   "payload": {
+    "agent": "market",
+    "symbol": "NVDA",
+    "venue": "both",
+    "tone": "caution",
+    "headline": "corporate action in progress",
+    "reasoning": [
+     "nortAI's signed NVDA proof reads: \"Corporate action in progress, price fresh, sources agree, overnight session open.\"",
+     "Robinhood's session clock says overnight."
+    ],
+    "data": {
+     "session": "overnight",
+     "trading_halt": false,
+     "proof_verdict": "Corporate action in progress, price fresh, sources agree, overnight session open."
+    },
+    "inputs": [
+     "nortai_evidence_NVDA"
+    ]
+   },
+   "entry_hash": "0xa3d1affb3ab71ed3aace76248d73515db7860f71d297d626ab7f6cff3b0cbea3"
+  },
+  {
+   "seq": 6,
+   "prev_hash": "0xa3d1affb3ab71ed3aace76248d73515db7860f71d297d626ab7f6cff3b0cbea3",
+   "kind": "super_decision",
+   "symbol": "NVDA",
+   "agent": "super",
+   "payload_hash": "0x0e2a4de86a211058f65e07f4c5113213666fce975d7afaaacef3fde126521062",
+   "payload": {
+    "symbol": "NVDA",
+    "tone": "caution",
+    "line": "Solana needs care: corporate action in progress.",
+    "venues": [
+     {
+      "venue": "solana",
+      "status": "care",
+      "reasons": [
+       "corporate action in progress"
+      ]
+     }
+    ],
+    "rules_version": "council-rules@1.0.0"
+   },
+   "entry_hash": "0xa0b58c58ff40111926283fc003191fcd66d04e1dbf6015ec802f3ede07d3b8ef"
+  },
+  {
+   "seq": 7,
+   "prev_hash": "0xa0b58c58ff40111926283fc003191fcd66d04e1dbf6015ec802f3ede07d3b8ef",
+   "kind": "trade_check",
+   "symbol": "NVDA",
+   "agent": "super",
+   "payload_hash": "0x4fae4cdcfb275ce051eb2b446581d835c5ef47301f224add0d0349b75665bbf6",
+   "payload": {
+    "rules_version": "trade-gate@1.1.0",
+    "intent": {
+     "symbol": "NVDA",
+     "side": "buy",
+     "amount_usd": 10000,
+     "venue": "solana"
+    },
+    "action": "caution",
+    "line": "Caution: NVDAx on Solana, buy $10k. Corporate action in progress.",
+    "reasons": [
+     {
+      "source": "price",
+      "tone": "clear",
+      "text": "price fresh"
+     },
+     {
+      "source": "peg",
+      "tone": "clear",
+      "text": "on peg (0.14%)"
+     },
+     {
+      "source": "liquidity",
+      "tone": "clear",
+      "text": "$4.3M in pools, $7.4M traded in 24h"
+     },
+     {
+      "source": "market",
+      "tone": "caution",
+      "text": "corporate action in progress"
+     },
+     {
+      "source": "size",
+      "tone": "clear",
+      "text": "about 0% price impact for $10k on Jupiter's best route (GoonFi V2, BisonFi, Raydium CLMM, Whirlpool)"
+     }
+    ],
+    "estimate": {
+     "quoted_price_usd": 135.9030015444466,
+     "token_amount": 73.581892,
+     "pool_reserve_usd": 4251918.26420263,
+     "price_impact_pct": 0,
+     "price_impact_source": "jupiter",
+     "route": [
+      "GoonFi V2",
+      "BisonFi",
+      "Raydium CLMM",
+      "Whirlpool"
+     ],
+     "share_of_24h_volume_pct": 0.1
+    }
+   },
+   "entry_hash": "0x7555844a716829d0dbaffb4994a5760bef857f77f8dfdc69453af3ef0f5b9573"
+  }
+ ],
+ "head_hash": "0x7555844a716829d0dbaffb4994a5760bef857f77f8dfdc69453af3ef0f5b9573",
+ "signature": {
+  "scheme": "eip712",
+  "domain": {
+   "name": "NortAI",
+   "version": "1",
+   "chainId": 4663
+  },
+  "signer": "0xef8fd175165ec752d6EC524D6d2606bf814F7Db7",
+  "signature": "0xe779418e7958203a64358387428ca1d6f2d2ad1628ccff178b3ac135cb0d2fee63a1614c9673cb3d1823dfb9140e9bfe2fb3901a48e7e0289dd43589b990b0561b"
+ },
+ "anchor": {
+  "chain": "solana",
+  "cluster": "mainnet-beta",
+  "program": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "memo": "nortai:council:v1 run=cr_b440d444c206b7d2 head=0x7555844a716829d0dbaffb4994a5760bef857f77f8dfdc69453af3ef0f5b9573",
+  "tx_signature": "3CuZ5yqNffo7gUKGaX3fP1JipYuPG6YyRyt2Taopx7ArHdsiDSrRXCQrYt5vk3NmPT6qCw6Rxg3PXF1GbfyEB8rD",
+  "payer": "A33Ga3DFJJCZE3HRoVFwo7oyravxMPaUp5qxiZinDRo7",
+  "sent_at": "2026-12-22T10:00:27.086Z",
+  "explorer_url": "https://explorer.solana.com/tx/3CuZ5yqNffo7gUKGaX3fP1JipYuPG6YyRyt2Taopx7ArHdsiDSrRXCQrYt5vk3NmPT6qCw6Rxg3PXF1GbfyEB8rD"
+ },
+ "anchor_note": null
+}
