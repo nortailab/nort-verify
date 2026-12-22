@@ -1,8 +1,11 @@
 # nort-verify
 
-**Don't take nort's word for it.** This checks a [nort](https://nortai.xyz) record on your own machine.
+**Don't take nort's word for it.** This checks a record from nort's [Solana app](https://solana.nortai.xyz) on your own
+machine.
 
-Every time nort checks a stock token it writes down what it read, what each agent found and what it decided. The record
+> Checking a stock signal instead? See [how to check the answer](https://github.com/nortailab/nort/blob/main/stock-signals.md#check-the-answer).
+
+Every time the Solana app checks a stock token it writes down what it read, what each agent found and what it decided. The record
 is hashed, signed, and its fingerprint is written to Solana. This tool re-checks all of that, then **runs the same rules
 again** on the logged inputs to see if they give the same answer.
 
